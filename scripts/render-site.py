@@ -58,6 +58,7 @@ def skill_card(skill: dict) -> str:
         f'            <p class="project-desc">{summary}</p>\n'
         f'            <div class="project-tags">{tags}</div>\n'
         f"            {action}\n"
+        f'            <a class="card-feedback-link" href="#feedback" data-feedback-topic="{name}">提交使用反馈 →</a>\n'
         "          </article>"
     )
 
@@ -88,6 +89,7 @@ def contract_card(project: dict) -> str:
         f'            <div class="project-tags">{tags}</div>\n'
         f'            <div class="project-metrics">{metrics}</div>\n'
         f"            {extra}\n"
+        f'            <a class="card-feedback-link" href="#feedback" data-feedback-topic="{name}">提交需求 / 使用反馈 →</a>\n'
         "          </article>"
     )
 
