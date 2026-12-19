@@ -63,7 +63,7 @@ def skill_card(skill: dict) -> str:
     )
 
 
-def contract_card(project: dict) -> str:
+def contract_card(project: dict, size_class: str = "project-small") -> str:
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in project.get("tags") or [])
     metrics = "".join(
         f'<div><b>{esc(m["value"])}</b><span>{esc(m["label"])}</span></div>'
@@ -81,7 +81,7 @@ def contract_card(project: dict) -> str:
     name = esc(project["name"])
     summary = esc(project.get("summary") or "")
     return (
-        '          <article class="project project-small reveal">\n'
+        f'          <article class="project {esc(size_class)} reveal">\n'
         f'            <div class="project-head"><span class="project-type">{ptype}</span>'
         f'<span class="status {status_class}">{status}</span></div>\n'
         f"            <h3>{name}</h3>\n"
@@ -103,15 +103,19 @@ def replace_block(html: str, begin: str, end: str, inner: str) -> str:
 
 def main() -> None:
     payload = json.loads(DATA.read_text(encoding="utf-8"))
-    skills_inner = "\n".join(skill_card(s) for s in payload.get("skills") or [])
+    skills = payload.get("skills") or []
+    skills_inner = "\n".join(skill_card(s) for s in skills)
     projects = payload.get("projects") or []
-    contract = next((p for p in projects if p.get("id") == "yifang-hetong-tijian"), None)
+    project_cards = [
+        contract_card(p, "project-small" if idx % 2 == 0 else "project-large")
+        for idx, p in enumerate(projects)
+    ]
     html = HTML.read_text(encoding="utf-8")
     html = replace_block(html, SKILLS_BEGIN, SKILLS_END, skills_inner)
-    if contract:
-        html = replace_block(html, PROJECT_BEGIN, PROJECT_END, contract_card(contract))
+    if project_cards:
+        html = replace_block(html, PROJECT_BEGIN, PROJECT_END, "\n".join(project_cards))
     HTML.write_text(html, encoding="utf-8")
-    print(f"Rendered {len(payload.get('skills') or [])} skills into {HTML}")
+    print(f"Rendered {len(skills)} skills and {len(projects)} projects into {HTML}")
 
 
 if __name__ == "__main__":
