@@ -2,5 +2,9 @@
   "version": 2,
   "buildCommand": null,
   "outputDirectory": ".",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/game", "destination": "/game/index.html" },
+    { "source": "/game/", "destination": "/game/index.html" },
+    { "source": "/((?!api/|game(?:/|$)).*)", "destination": "/index.html" }
+  ]
 }

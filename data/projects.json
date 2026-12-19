@@ -48,6 +48,31 @@
       ],
       "type": "AI Agent · Skill",
       "url": null
+    },
+    {
+      "id": "yujian-wendao",
+      "action_label": "开始在线试玩 →",
+      "metrics": [
+        {
+          "label": "单文件纯前端",
+          "value": "即开即玩"
+        },
+        {
+          "label": "探索 / 迷宫 / 存档",
+          "value": "完整可玩"
+        }
+      ],
+      "name": "御剑问道 · 云栖篇",
+      "status": "在线试玩",
+      "status_class": "live",
+      "summary": "纯前端单文件原创仙侠回合制 RPG：云栖镇探索、NPC 对话、竹海与剑冢迷宫机关、随机遇敌、仙术装备养成与本地存档。零后端依赖，浏览器即开即玩。",
+      "tags": [
+        "回合制 RPG",
+        "原创仙侠",
+        "浏览器直玩"
+      ],
+      "type": "Web RPG · 原创仙侠",
+      "url": "/game/"
     }
   ],
   "skills": [

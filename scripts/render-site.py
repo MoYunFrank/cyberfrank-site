@@ -72,9 +72,10 @@ def contract_card(project: dict, size_class: str = "project-small") -> str:
     status_class = esc(project.get("status_class") or "prototype")
     extra = ""
     if project.get("url"):
+        action_label = esc(project.get("action_label") or "了解项目")
         extra = (
             f'<p class="skill-howto"><a class="skill-action" href="{esc(project["url"])}">'
-            "了解项目</a></p>"
+            f"{action_label}</a></p>"
         )
     ptype = esc(project.get("type") or "LegalTech")
     status = esc(project.get("status") or "进行中")
@@ -106,8 +107,12 @@ def main() -> None:
     skills = payload.get("skills") or []
     skills_inner = "\n".join(skill_card(s) for s in skills)
     projects = payload.get("projects") or []
+    use_thirds = len(projects) > 0 and len(projects) % 3 == 0
     project_cards = [
-        contract_card(p, "project-small" if idx % 2 == 0 else "project-large")
+        contract_card(
+            p,
+            "project-third" if use_thirds else ("project-small" if idx % 2 == 0 else "project-large"),
+        )
         for idx, p in enumerate(projects)
     ]
     html = HTML.read_text(encoding="utf-8")
